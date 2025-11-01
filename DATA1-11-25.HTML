@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Uthaya Mobile Accessories</title>
+  <meta name="description" content="Uthaya Mobile Accessories - Mobile covers, chargers, earphones & more. Royal Blue themed single-page site with smooth scrolling." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --royal:#0b4f9f; /* royal blue */
+      --silver:#cfcfcf;
+      --aqua: #00c7d4;
+      --bg-gradient: linear-gradient(135deg, rgba(11,79,159,0.95), rgba(0,199,212,0.85));
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.9);
+      --max-w: 1100px;
+      --radius: 14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:#10212b;background:linear-gradient(180deg,#071427 0%, #0b1320 100%);-webkit-font-smoothing:antialiased}
+
+    /* Header */
+    header{position:fixed;top:0;left:0;right:0;z-index:120;background:transparent;padding:14px 20px;backdrop-filter:blur(6px)}
+    .nav{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--bg-gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(11,79,159,0.35), 0 2px 6px rgba(0,0,0,0.45)}
+    .logo strong{color:white;font-size:18px}
+    nav a{color:rgba(255,255,255,0.92);text-decoration:none;margin-left:18px;font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--royal),var(--aqua));padding:10px 14px;border-radius:10px;color:white;font-weight:700;box-shadow:0 6px 18px rgba(11,79,159,0.28);border:none;cursor:pointer}
+
+    /* Hero */
+    .hero{min-height:82vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 60px;position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=');background-size:cover;background-position:center;opacity:0.28;filter:grayscale(10%) blur(1px);transform:scale(1.05)}
+    .hero-inner{position:relative;max-width:var(--max-w);width:100%;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:28px;border-radius:var(--radius);box-shadow:0 12px 40px rgba(2,6,23,0.6);backdrop-filter:blur(6px)}
+    .kicker{display:inline-block;background:rgba(255,255,255,0.06);padding:6px 10px;border-radius:999px;color:var(--silver);font-weight:700;margin-bottom:10px}
+    h1{margin:0;color:white;font-size:34px;line-height:1.05}
+    p.lead{color:rgba(255,255,255,0.86);margin-top:12px}
+    .hero-shop{display:flex;flex-direction:column;gap:12px}
+    .hero-img{border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(3,10,30,0.6)}
+    .glow{box-shadow:0 6px 18px rgba(11,79,159,0.35), 0 0 40px rgba(0,199,212,0.08) inset}
+
+    /* Products */
+    section{padding:80px 20px}
+    .container{max-width:var(--max-w);margin:0 auto}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0;color:var(--royal)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:linear-gradient(180deg,white, #fbfdff);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(2,6,23,0.12);transition:transform .28s ease, box-shadow .28s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 46px rgba(11,79,159,0.12)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .product-title{font-weight:700;margin:10px 0 6px}
+    .price{color:var(--royal);font-weight:800}
+    .buy{display:inline-block;margin-top:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--royal),var(--aqua));color:white;font-weight:700;text-decoration:none;box-shadow:0 8px 26px rgba(11,79,159,0.18)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .about-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:12px}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input, textarea{padding:12px;border-radius:8px;border:1px solid rgba(10,20,30,0.08)}
+    .btn-submit{padding:12px 16px;border-radius:10px;border:none;background:var(--royal);color:white;font-weight:700}
+
+    footer{padding:24px 20px;background:linear-gradient(180deg, rgba(11,79,159,0.08), rgba(3,10,30,0.2));color:rgba(255,255,255,0.88)}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr} 
+      .about{grid-template-columns:1fr}
+    }
+
+    /* subtle animations */
+    [data-animate]{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+    [data-animate].in{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#">
+      <div class="logo glow"><strong>UM</strong></div>
+      <div style="color:white"><strong>Uthaya Mobile Accessories</strong></div>
+    </a>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner container">
+      <div class="hero-card" data-animate>
+        <div class="kicker">NEW ARRIVALS • BEST PRICES</div>
+        <h1>Top-quality mobile accessories<br/><span style="color:var(--aqua)">Fast charging • Trendy covers • Clear sound</span></h1>
+        <p class="lead">Shop in-store or online — reliable products, honest prices, and doorstep delivery across Kurumbar and nearby areas.</p>
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <button class="cta" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Products</button>
+          <a href="#contact" style="color:var(--silver);text-decoration:none;font-weight:600;margin-left:6px">Contact Us</a>
+        </div>
+        <div style="margin-top:14px;color:var(--silver);font-size:13px">Uthaya Mobile Accessories — 1/147 North Muslim Street, Kurumbar</div>
+      </div>
+
+      <div class="hero-img glow" data-animate>
+        <img src="https://images.unsplash.com/photo-1518444023888-3e2b8c9b1f7f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="mobile accessories" style="width:100%;height:380px;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <div class="section-title" data-animate>
+        <h2>Featured Products</h2>
+      </div>
+      <div class="grid" id="productGrid">
+        <!-- Product cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about">
+      <div class="about-card" data-animate>
+        <h3>About Uthaya Mobile Accessories</h3>
+        <p>Uthaya Mobile Accessories is a trusted local shop in Kurumbar offering a wide range of mobile accessories — from stylish covers to fast chargers and headphones. We combine a physical retail experience with online convenience.</p>
+        <ul>
+          <li>Quality-tested products</li>
+          <li>Competitive prices</li>
+          <li>Doorstep delivery and easy returns</li>
+        </ul>
+      </div>
+      <div class="about-card" data-animate>
+        <h4>Store Details</h4>
+        <p><strong>Uthaya Mobile Accessories</strong><br/>1/147 North Muslim Street, Kurumbar – 628207<br/>Contact: +91 63838 3829</p>
+        <p><strong>Opening Hours:</strong><br/>Mon–Sat: 10:00 — 20:00<br/>Sun: Closed</p>
+        <div style="margin-top:8px">
+          <a class="buy" href="#contact">Message / Order</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title" data-animate>
+        <h2>Contact Us</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:18px">
+        <div data-animate>
+          <form id="contactForm" onsubmit="return submitContact(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email address" required />
+            <input type="text" id="phone" placeholder="Phone number" />
+            <textarea id="message" rows="5" placeholder="Your message"></textarea>
+            <button class="btn-submit" type="submit">Send Message</button>
+          </form>
+          <div id="formMsg" style="margin-top:10px;color:var(--aqua);font-weight:700"></div>
+        </div>
+        <div class="about-card" data-animate>
+          <h4>Visit or Call</h4>
+          <p>Drop by our store or call us for bulk orders and wholesale pricing. We help local businesses stock popular accessories at competitive margins.</p>
+          <p><strong>Address:</strong><br/>1/147 North Muslim Street, Kurumbar – 628207</p>
+          <p><strong>Phone:</strong><br/>+91 63838 3829</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+    <div style="color:white">© <strong>Uthaya Mobile Accessories</strong> — Kurumbar</div>
+    <div style="color:var(--silver);font-weight:600">Designed for local & online sales • Royal Blue theme</div>
+  </div>
+</footer>
+
+<!-- Modal template for Buy Now -->
+<div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:200">
+  <div style="background:white;border-radius:12px;padding:18px;width:360px;max-width:92%;box-shadow:0 20px 60px rgba(2,6,23,0.6)">
+    <div id="modalBody"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px;gap:8px">
+      <button onclick="closeModal()" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd">Close</button>
+      <button onclick="confirmBuy()" class="cta">Proceed</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // sample products data
+  const products = [
+    {id:1,name:'Slim Protective Cover',price:249,img:'https://images.unsplash.com/photo-1523473827532-3a7a9b8deca1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='},
+    {id:2,name:'Fast USB-C Charger',price:499,img:'https://images.unsplash.com/photo-1585386959984-a41552257c5a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='},
+    {id:3,name:'Wireless Earbuds',price:1299,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='},
+    {id:4,name:'Tempered Glass Screen',price:199,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='},
+    {id:5,name:' braided Charging Cable',price:149,img:'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='},
+    {id:6,name:'Portable Power Bank',price:899,img:'https://images.unsplash.com/photo-1601924582975-7df5b3c5b0b4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s='}
+  ];
+
+  const grid = document.getElementById('productGrid');
+  products.forEach(p=>{
+    const card = document.createElement('div');card.className='card';
+    card.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      <div class="product-title">${p.name}</div>
+      <div class="price">₹${p.price.toLocaleString()}</div>
+      <a class="buy" href="#" onclick="openBuy(${p.id});return false">Buy Now</a>`;
+    grid.appendChild(card);
+  });
+
+  function openBuy(id){
+    const p = products.find(x=>x.id===id);
+    document.getElementById('modalBody').innerHTML = `<h3 style=\"margin:0 0 8px\">${p.name}</h3><p style=\"margin:0 6px 10px\">Price: <strong>₹${p.price}</strong></p><p style=\"margin:0 6px 8px;color:#666\">This is a demo checkout. Call +91 63838 3829 to place an order or use the contact form.</p>`;
+    document.getElementById('modal').style.display='flex';
+  }
+  function closeModal(){document.getElementById('modal').style.display='none'}
+  function confirmBuy(){alert('Thank you! We will contact you to complete the order.\nPhone: +91 63838 3829');closeModal()}
+
+  // contact form (demo)
+  function submitContact(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    document.getElementById('formMsg').textContent = 'Thanks '+name+" — we'll contact you soon!";
+    document.getElementById('contactForm').reset();
+    return false;
+  }
+
+  // reveal on scroll
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting) en.target.classList.add('in');
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('[data-animate]').forEach(el=>obs.observe(el));
+
+  // small touch: animate nav background after scroll
+  window.addEventListener('scroll',()=>{
+    const h = document.querySelector('header');
+    if(window.scrollY>40) h.style.background='linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.45))'; else h.style.background='transparent';
+  });
+</script>
+
+</body>
+</html>
